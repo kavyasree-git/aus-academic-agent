@@ -1,0 +1,7 @@
+# Save this file as:  .streamlit/config.toml   (same .streamlit folder as secrets.toml)
+[client]
+toolbarMode = "viewer"   # hides the Deploy button and developer menu for ordinary users
+
+[server]
+fileWatcherType = "none"   # stops the 'file system events were lost' warning; restart the app after editing .py files
+maxUploadSize = 500      # largest single file the admin can upload, in MB
