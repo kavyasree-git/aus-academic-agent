@@ -1,4 +1,6 @@
 streamlit
-pypdf
 python-docx
+pypdf
 PyMuPDF
+pdfplumber
+requests
