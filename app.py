@@ -817,11 +817,17 @@ if "admin" in st.query_params and not is_admin:
     st.stop()
 
 kb = load_kb()
+def short(name):
+    return (name.replace("Bachelor of Technology - ", "B.Tech - ")
+            .replace("Artificial Intelligence and Machine Learning", "AI & ML")
+            .replace("Computer Science and Engineering", "CSE")
+            .replace(" in association with ", " - "))
 with st.sidebar:
     st.header("Select your programme")
     school_filter = st.selectbox("School", ["All Schools"] + SCHOOLS[:-1], index=None,
                                  placeholder="Select school")
     stream_filter = st.multiselect("Stream (one or more)", [ALL] + STREAMS.get(school_filter, []),
+                                   format_func=short,
                                    placeholder="Select one or more streams",
                                    disabled=school_filter is None)
     regulation_filter = st.selectbox("Regulation", REGULATIONS + [ALL_REG], index=None,
